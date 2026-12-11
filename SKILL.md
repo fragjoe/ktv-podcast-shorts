@@ -195,7 +195,7 @@ setelah hook. Caption hook disalin ke track teks tersendiri.
   ("bukan lupa, dia nggak teratur aja"), sebab-akibat ("otak belajar dari kesalahan").
   Bila ragu, beri 2–3 opsi dengan teks dan durasinya.
 - **Hook text (judul)** sepanjang hook: contoh di short 1 — Poppins Black 14, putih, HURUF KAPITAL,
-  posisi atas y≈0,74, **latar oranye tua `#E07100`** (bukan #FF8000), stroke hitam 0,08,
+  posisi atas y≈0,74, **latar `#BB5B21`** (cokelat-oranye; sebelumnya #E07100, #FF8000), stroke hitam 0,08,
   **shadow lembut** (jarak 0, blur ±0,017, alpha 0,4; bukan shadow bergeser). Skrip menyalin style
   dari contoh short 1, jadi pastikan contohnya sudah style terbaru. Judul dari pengguna; tulis `titles.json` {"2":"BARIS 1\nBARIS 2"}
   — **selalu 2 baris**, putus di batas frasa (jangan sisakan kata nanggung: "CARA OTAK / MENYIMPAN
