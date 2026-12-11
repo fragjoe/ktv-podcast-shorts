@@ -1,6 +1,6 @@
 ---
 name: caption-podcast-capcut
-description: Merapikan caption/subtitle video pendek (shorts/reels) potongan podcast di proyek CapCut desktop - cek typo, ejaan dan istilah terhadap audio, pastikan semua caption tampil 1 baris, pecah caption di jeda bicara, buang filler, dan beri warna berbeda untuk narasumber vs pewawancara langsung di file proyek CapCut. Gunakan skill ini setiap kali pengguna menyebut caption, subtitle, teks otomatis, transkripsi, typo caption, caption 2 baris, warna pembicara, proyek/timeline CapCut untuk konten podcast mingguan, text box/box reels, klik mouse, watermark, atau memotong/merender export jadi short terpisah, walaupun tidak menyebut "skill" — termasuk "kerjakan podcast minggu ini", "cek caption short minggu ini", "rapikan subtitle proyek 1120", "pasang box dan watermark", "potong export jadi 10 file", atau "pelajari revisi saya di short 1".
+description: Merapikan caption/subtitle video pendek (shorts/reels) potongan podcast di proyek CapCut desktop - cek typo, ejaan dan istilah terhadap audio, pastikan semua caption tampil 1 baris, pecah caption di jeda bicara, buang filler, dan beri warna berbeda untuk narasumber vs pewawancara langsung di file proyek CapCut. Gunakan skill ini setiap kali pengguna menyebut caption, subtitle, teks otomatis, transkripsi, typo caption, caption 2 baris, warna pembicara, proyek/timeline CapCut untuk konten podcast mingguan, watermark/mask/logo, hook di depan short, hook text/judul, transisi, jeda antar short, atau memotong/merender export jadi short terpisah, walaupun tidak menyebut "skill" — termasuk "kerjakan podcast minggu ini", "cek caption short minggu ini", "rapikan subtitle proyek 1120", "pasang box dan watermark", "potong export jadi 10 file", atau "pelajari revisi saya di short 1".
 ---
 
 # Caption podcast CapCut
@@ -8,11 +8,16 @@ description: Merapikan caption/subtitle video pendek (shorts/reels) potongan pod
 Pengguna mengunggah potongan podcast setiap minggu. Beberapa video short (1.mp4, 2.mp4, …)
 digabung jadi satu timeline CapCut, captionnya dibuat dengan transkripsi otomatis CapCut, lalu
 direvisi. Skill ini mengerjakan paket mingguan langsung di file proyek CapCut: gaya + revisi
-caption, text box + klik mouse di awal tiap short, watermark sepanjang tiap short, lalu memotong
-hasil export jadi satu file per short.
+caption, watermark ber-mask + logo atas, hook + transisi + hook text di depan tiap short, jeda
+antar short, lalu memotong hasil export jadi satu file per short.
 
-Permintaan "kerjakan podcast minggu ini, proyek X" = seluruh paket: langkah 1–4 (caption),
-lalu 7 (box, klik, watermark), dengan `mics` + `audiotrack` (1b) sejak awal. Setelah pengguna export: langkah 8 (potong).
+Permintaan "kerjakan podcast minggu ini, proyek X" = seluruh paket, **urutannya penting**:
+1. langkah 1–4 (caption), dengan `mics` + `audiotrack` (1b) sejak awal;
+2. langkah 7 `overlay` (watermark ber-mask + logo) — **sebelum** hook, agar ikut tergeser ke setelah hook;
+3. langkah 7b: hook (pengguna pasang contoh hook + transisi + SFX + hook text di short 1), lalu usulkan
+   hook short lain, pasang hook text dari judul pengguna;
+4. jeda 5 dtk antar short (`add_gaps.py`) paling akhir.
+Setelah pengguna export: langkah 8 (potong). **Text box dan klik mouse tidak dipakai lagi sejak Des 2026.**
 
 Gaya rumah (warna, penggalan, filler, ejaan) ada di `references/gaya-caption.md`. **Baca file itu
 sebelum menyusun plan.** Isinya dipelajari dari revisi final pengguna, dan revisi pengguna
@@ -93,7 +98,7 @@ Plan adalah JSON yang menyebut caption mana yang diubah, nomor = `idx` dari dump
   }
 }
 ```
-- Setiap entri = daftar potongan berurutan; `A|` narasumber (kuning), `B|` pewawancara (peach),
+- Setiap entri = daftar potongan berurutan; `A|` narasumber (oranye #FF8000), `B|` pewawancara (peach),
   `=|` pertahankan warna yang ada. Daftar kosong = hapus caption.
 - Teks potongan boleh memperbaiki typo, membuang filler, atau mengganti kata; skrip
   menyejajarkan kata lama-baru untuk menentukan waktu tiap potongan.
@@ -142,15 +147,24 @@ Rangkum polanya ke pengguna (penggalan, pembicara yang dikoreksi, kata yang diub
 timing), terapkan ke klip yang belum final, dan perbarui `references/gaya-caption.md` dengan
 pelajaran baru yang berlaku umum (bukan contoh satu kalimat saja).
 
-### 7. Gaya, text box, klik mouse, watermark (dari template)
+### 7. Gaya, watermark + logo (dari template); text box & klik mouse sudah tidak dipakai
+Sejak Des 2026 pengguna **tidak memakai text box lagi**: jangan jalankan `boxes` atau meminta PNG box
+kecuali pengguna memintanya lagi. **Klik mouse juga tidak dipakai lagi** (dulu dipasang bersama box).
 Template ada di `templates/kpods.json` (gaya caption Poppins ExtraBold Italic 11 + posisi,
 box PNG ber-crop 1:1 + keyframe scale + durasi 5 dtk, klik "Mouse click 1" dari pustaka CapCut,
 watermark.mov). Semua perintah dry-run dulu, lalu `--write`; backup dulu sebelum menulis.
 ```
 python3 $S restyle <proyek>                      # caption masih gaya bawaan CapCut -> gaya rumah
 python3 $S boxes <proyek> <folder-png>           # PNG ...-01.png di awal klip 1, -02 di klip 2, dst + klik mouse
-python3 $S overlay <proyek> [--file watermark.mov]   # dari detik 0 file sampai akhir tiap klip
+python3 $S overlay <proyek> [--file watermark.mov] [--logo logo.png]   # watermark (ber-mask) + logo atas, sepanjang tiap klip
 ```
+- Patokan sejak Des 2026 (revisi pengguna di short Yudi Lesmana #1): watermark diberi **mask**
+  dan ada **layer logo atas** (PNG) sepanjang tiap klip. Keduanya ada di template (`overlay` membawa
+  mask, bagian `logo`), jadi `overlay` memasang keduanya. Logo bawaan template:
+  `UNLOCKING-LOGO ATAS (PUTIH).png`; episode dengan logo lain (mis. `KPODS-LOGO ATAS (PUTIH).png`)
+  pakai `--logo`. Bila ragu logo mana untuk episode ini, tanyakan ke pengguna.
+- Bila pengguna merevisi mask/layer di satu short saja, salin ke short lain dengan
+  `scripts/copy_mask_layer.py <proyek>` (dry-run, lalu `--write`), lalu `template-save --parts overlay,logo`.
 - `restyle` dijalankan **sebelum** `apply` (batas lebar 1 baris dikalibrasi untuk gaya rumah),
   lalu `dump` ulang karena md5 berubah.
 - Box/klik/overlay yang sudah ada di awal klip dilewati, jadi aman dijalankan ulang atau bila
@@ -161,6 +175,37 @@ python3 $S overlay <proyek> [--file watermark.mov]   # dari detik 0 file sampai 
   drag "Mouse click 1" sekali dari CapCut ke proyek; skrip lalu memakai file itu.
 - Bila pengguna mengganti desain (box, durasi, animasi, watermark baru, gaya caption): minta dia
   pasang satu contoh di klip 1, lalu `python3 $S template-save <proyek>` (opsi `--parts box,click`).
+
+### 7b. Hook di depan tiap short (patokan sejak Des 2026)
+Pola dari revisi pengguna (Yudi Lesmana #1): **hook 4–9 dtk** dipotong dari isi short itu sendiri,
+ditaruh di depan; lalu `Transisi 2.mov` dengan **marker tepat di titik potong** (mulai 0,233 dtk
+sebelum potong) + SFX `ES_Keys Lock Door` (mulai 0,633 dtk sebelum potong); watermark + logo mulai
+setelah hook. Caption hook disalin ke track teks tersendiri.
+- Pilih hook: kalimat narasumber yang paling menarik/mengejutkan, **utuh** (mulai dan berakhir di
+  jeda, tidak terpotong nanggung), masih punya konteks tanpa pertanyaan host, bukan kalimat pembuka.
+- Pengguna pasang contoh di short 1 (sekali), lalu tulis `hooks.json` {"2":[mulai,akhir], ...} detik
+  relatif awal short (pakai waktu caption, sisakan jeda ±0,1–0,3 dtk), dan:
+  `python3 scripts/add_hooks.py <proyek> hooks.json` (dry-run) lalu `--write`.
+- Laporkan teks tiap hook ke pengguna; dia bisa geser/ganti di CapCut.
+- Pelajaran pilihan hook (Yudi Lesmana): pengguna menolak hook yang hanya potongan jawaban tanpa
+  daya tarik ("kalau penelitinya Harvard / kardio / strength training") dan tips datar ("bikin time
+  box…"); yang dipilih: cerita/contoh konkret yang mengejutkan ("CEO main golf … ngobrol nggak pakai
+  slide") dan klaim manfaat yang bikin penasaran ("gym … membuat kita lebih bagus pemikirannya"),
+  walau 9–10 dtk. Hook yang diterima langsung: angka/fakta mengejutkan ("hilang 50%"), kontras
+  ("bukan lupa, dia nggak teratur aja"), sebab-akibat ("otak belajar dari kesalahan").
+  Bila ragu, beri 2–3 opsi dengan teks dan durasinya.
+- **Hook text (judul)** sepanjang hook: contoh di short 1 — Poppins Black 14, putih, HURUF KAPITAL,
+  posisi atas y≈0,74, **latar oranye tua `#E07100`** (bukan #FF8000), stroke hitam 0,08,
+  **shadow lembut** (jarak 0, blur ±0,017, alpha 0,4; bukan shadow bergeser). Skrip menyalin style
+  dari contoh short 1, jadi pastikan contohnya sudah style terbaru. Judul dari pengguna; tulis `titles.json` {"2":"BARIS 1\nBARIS 2"}
+  — **selalu 2 baris**, putus di batas frasa (jangan sisakan kata nanggung: "CARA OTAK / MENYIMPAN
+  INFORMASI", bukan "CARA OTAK MENYIMPAN / INFORMASI"), lalu `python3 scripts/add_hook_titles.py <proyek> titles.json`.
+  Skrip menolak baris yang melebihi lebar 1 baris.
+- Hook ganti: `scripts/remove_hooks.py <proyek> 6,8 --write` lalu `add_hooks.py` dengan rentang baru
+  (lepas hook text-nya juga bila sudah dipasang).
+- `split` mengelompokkan segmen berurutan dari file sama = satu short (hook ikut di file short-nya).
+- Pengguna suka **jeda kosong 5 dtk di antara short** agar enak direvisi: `scripts/add_gaps.py <proyek> --write`
+  (mematikan magnet track utama CapCut agar jeda tidak menutup). `split` membuang jeda ini.
 
 ### 8. Potong export jadi satu file per short
 Pengguna export **seluruh** timeline sekali dari CapCut, lalu:

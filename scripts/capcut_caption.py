@@ -28,7 +28,8 @@ DRAFTS = os.path.join(HOME, 'Movies/CapCut/User Data/Projects/com.lveditor.draft
 SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CALIB = os.path.join(SKILL_DIR, 'calibration.json')
 FR = 1e6 / 30
-DEFAULT_COLORS = {'A': '#ffbf17', 'B': '#ffa880'}   # A = narasumber, B = pewawancara
+DEFAULT_COLORS = {'A': '#ff8000', 'B': '#ffa880'}   # A = narasumber, B = pewawancara (sejak Des 2026: oranye)
+LEGACY_COLORS = {'#ffbf17': 'A'}   # kuning lama narasumber, tetap dikenali di proyek lama
 WHISPER_MODELS = [os.path.join(HOME, 'Library/Application Support/ScribeOn/models')]
 
 # ---------------------------------------------------------------- util
@@ -188,7 +189,7 @@ def cmd_dump(a):
     k = style_key(d, mats[segs[0]['material_id']]) if segs else None
     W = font_width_fn(k['font']) if k and os.path.exists(k['font']) else None
     rows = []
-    colors = {v: s for s, v in DEFAULT_COLORS.items()}
+    colors = {v: s for s, v in DEFAULT_COLORS.items()}; colors.update(LEGACY_COLORS)
     for i, s in enumerate(segs, 1):
         m = mats[s['material_id']]; c = json.loads(m['content'])
         col = rgb2hex(c['styles'][0]['fill']['content']['solid']['color'])
@@ -521,7 +522,9 @@ def pack(d, track, seg):
 
 def load_template():
     if not os.path.exists(TEMPLATE): die(f'template belum ada ({TEMPLATE}); jalankan template-save pada proyek contoh')
-    return untilde(json.load(open(TEMPLATE)))
+    global LOGO_PATH
+    t = untilde(json.load(open(TEMPLATE))); LOGO_PATH = (t.get('logo') or {}).get('material', {}).get('path', '')
+    return t
 
 def cmd_template_save(a):
     """Ambil gaya caption, box (PNG), klik (audio) dan overlay (video) dari proyek contoh."""
@@ -538,6 +541,12 @@ def cmd_template_save(a):
     for t in vids[1:]:
         for s in t['segments']:
             m = mi[s['material_id']][1]
+            full = any(abs(c['target_timerange']['start'] - s['target_timerange']['start']) < 40000 and
+                       s['target_timerange']['duration'] >= 0.9 * c['target_timerange']['duration'] for c in main_clips(d))
+            if m.get('type') == 'photo' and full:   # layer sepanjang klip (logo atas) -> bagian 'logo'
+                if 'logo' in a.parts and 'logo' not in done:
+                    tpl['logo'] = tilde(dict(pack(d, t, s), kind='logo')); done.add('logo'); print('logo:', m['material_name'])
+                continue
             if m.get('type') == 'photo' and 'box' in a.parts and 'box' not in done:
                 tpl['box'] = tilde(pack(d, t, s)); done.add('box'); print('box:', m['material_name'], s['target_timerange']['duration'] / 1e6, 'dtk')
             if m.get('type') == 'video' and 'overlay' in a.parts and 'overlay' not in done:
@@ -576,7 +585,8 @@ def place(d, T, start, dur=None, src=None, material=None, before=None):
         for s in t['segments']:
             m = mi[s['material_id']][1]
             if (m.get('music_id') or os.path.basename(m.get('path', ''))) == key or \
-               (T['material'].get('type') == 'photo' and m.get('type') == 'photo'):
+               (T['material'].get('type') == 'photo' and m.get('type') == 'photo' and T.get('kind') != 'logo'
+                and not any(os.path.basename(mi[x['material_id']][1].get('path', '')) == os.path.basename(LOGO_PATH) for x in t['segments'])):
                 tr = t; break
         if tr: break
     if tr is None:
@@ -608,12 +618,19 @@ def place(d, T, start, dur=None, src=None, material=None, before=None):
 
 def main_track(d): return [t for t in d['tracks'] if t['type'] == 'video'][0]
 
+LOGO_PATH = ''   # diisi load_template: path PNG logo, agar box tidak menumpuk di track logo
+
 def has_at(d, T, start, tol=40000):
+    if T.get('kind') == 'logo':
+        mi = mat_index(d); key = os.path.basename(T['material'].get('path', ''))
+        return any(os.path.basename(mi[s['material_id']][1].get('path', '')) == key and abs(s['target_timerange']['start'] - start) < tol
+                   for t in d['tracks'] if t['type'] == 'video' and t is not main_track(d) for s in t['segments'])
     mi = mat_index(d); key = T['material'].get('music_id') or ('photo' if T['material'].get('type') == 'photo' else os.path.basename(T['material'].get('path', '')))
     for t in d['tracks']:
         if t is main_track(d) or t['type'] != T['track']['type']: continue
         for s in t['segments']:
             m = mi[s['material_id']][1]
+            if LOGO_PATH and os.path.basename(m.get('path', '')) == os.path.basename(LOGO_PATH): continue
             k = m.get('music_id') or ('photo' if m.get('type') == 'photo' else os.path.basename(m.get('path', '')))
             if k == key and abs(s['target_timerange']['start'] - start) < tol: return True
     return False
@@ -684,6 +701,16 @@ def cmd_overlay(a):
         if has_at(d, O, t0): print(f'klip {i}: overlay sudah ada, dilewati'); continue
         place(d, O, t0, dur=dur, src=0)
         print(f"klip {i}: {O['material']['material_name']} {t0/1e6:.2f}-{(t0+dur)/1e6:.2f}s")
+    L = load_template().get('logo')   # layer logo atas sepanjang klip (patokan sejak Des 2026)
+    if L and a.logo:
+        L = dict(L, material=dict(L['material'], path=os.path.abspath(a.logo), material_name=os.path.basename(a.logo)))
+    if L and not a.no_logo:
+        if not os.path.exists(L['material']['path']): die(f"file logo tidak ada: {L['material']['path']}")
+        for i, c in enumerate(clips, 1):
+            t0, dur = c['target_timerange']['start'], c['target_timerange']['duration']
+            if has_at(d, L, t0): print(f'klip {i}: logo sudah ada, dilewati'); continue
+            place(d, L, t0, dur=dur, src=0)
+            print(f"klip {i}: logo {L['material']['material_name']} {t0/1e6:.2f}-{(t0+dur)/1e6:.2f}s")
     fix_render_index(d); check_overlaps(d)
     if not a.write: print('(dry-run: tambahkan --write)'); return
     write_draft(P, d)
@@ -730,7 +757,7 @@ def cmd_mics(a):
     """Kenali track mic narasumber/host/gabungan dari isi suara, lalu cek warna & titik pecah caption."""
     import math, statistics, bisect
     P = proj_path(a.project); d = load_draft(P)
-    segs, mats = text_segments(d); colors = {v: k for k, v in DEFAULT_COLORS.items()}; caps = []
+    segs, mats = text_segments(d); colors = {v: k for k, v in DEFAULT_COLORS.items()}; colors.update(LEGACY_COLORS); caps = []
     for i, sg in enumerate(segs, 1):
         c = json.loads(mats[sg['material_id']]['content']); st = sg['target_timerange']['start'] / 1e6
         caps.append(dict(idx=i, start=st, end=st + sg['target_timerange']['duration'] / 1e6, text=c['text'],
@@ -866,7 +893,15 @@ def cmd_split(a):
     n, dd = v['r_frame_rate'].split('/'); fps = int(n) / int(dd)
     total = float(pr['format']['duration']); tl = d['duration'] / 1e6
     if abs(total - tl) > 0.2: die(f'durasi export {total:.2f}s tidak sama dengan timeline {tl:.2f}s; export ulang seluruh timeline')
-    bounds = [round(c['target_timerange']['start'] / 1e6 * fps) for c in clips] + [round(tl * fps)]
+    # satu short = segmen berurutan dari file yang sama (hook di depan + isi utama, bisa terpecah)
+    # jeda kosong di antara short (add_gaps.py) tidak ikut ke file mana pun
+    mi = mat_index(d); spans = []; prev = None
+    for c in clips:
+        p_ = mi[c['material_id']][1].get('path'); e = c['target_timerange']['start'] + c['target_timerange']['duration']
+        if p_ != prev: spans.append([c['target_timerange']['start'], e])
+        else: spans[-1][1] = e
+        prev = p_
+    clips = spans
     tenbit = '10' in v.get('pix_fmt', '')
     br = max(8_000_000, int(int(v.get('bit_rate') or 10_000_000) * 1.4))
     if v['codec_name'] == 'hevc':
@@ -876,7 +911,7 @@ def cmd_split(a):
     os.makedirs(a.outdir, exist_ok=True)
     name = a.name or os.path.basename(P)
     for i in range(len(clips)):
-        f0, f1 = bounds[i], bounds[i + 1]; out = os.path.join(a.outdir, f'{name} - {i+1:02d}.mp4')
+        f0, f1 = round(clips[i][0] / 1e6 * fps), round(clips[i][1] / 1e6 * fps); out = os.path.join(a.outdir, f'{name} - {i+1:02d}.mp4')
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{f0/fps:.6f}', '-i', a.video, '-t', f'{(f1-f0)/fps:.6f}',
                         '-frames:v', str(f1 - f0), '-map', '0:v:0', '-map', '0:a:0?'] + venc +
                        ['-b:v', str(br), '-maxrate', str(int(br * 1.3)), '-color_primaries', 'bt709', '-color_trc', 'bt709',
@@ -900,11 +935,12 @@ def main():
     p = sp.add_parser('apply'); p.add_argument('project'); p.add_argument('plan'); p.add_argument('--words'); p.add_argument('--write', action='store_true'); p.set_defaults(f=cmd_apply)
     p = sp.add_parser('compare'); p.add_argument('old'); p.add_argument('new'); p.set_defaults(f=cmd_compare)
     p = sp.add_parser('template-save'); p.add_argument('project')
-    p.add_argument('--parts', default='caption,box,click,overlay', type=lambda x: x.split(',')); p.set_defaults(f=cmd_template_save)
+    p.add_argument('--parts', default='caption,box,click,overlay,logo', type=lambda x: x.split(',')); p.set_defaults(f=cmd_template_save)
     p = sp.add_parser('restyle'); p.add_argument('project'); p.add_argument('--write', action='store_true'); p.set_defaults(f=cmd_restyle)
     p = sp.add_parser('boxes'); p.add_argument('project'); p.add_argument('boxdir'); p.add_argument('--no-click', action='store_true')
     p.add_argument('--write', action='store_true'); p.set_defaults(f=cmd_boxes)
-    p = sp.add_parser('overlay'); p.add_argument('project'); p.add_argument('--file'); p.add_argument('--write', action='store_true'); p.set_defaults(f=cmd_overlay)
+    p = sp.add_parser('overlay'); p.add_argument('project'); p.add_argument('--file'); p.add_argument('--no-logo', action='store_true'); p.add_argument('--logo')
+    p.add_argument('--write', action='store_true'); p.set_defaults(f=cmd_overlay)
     p = sp.add_parser('mics'); p.add_argument('project'); p.add_argument('--db', type=float, default=6); p.add_argument('--mix', type=int)
     p.add_argument('--plan'); p.add_argument('--csv'); p.set_defaults(f=cmd_mics)
     p = sp.add_parser('audiotrack'); p.add_argument('project'); p.add_argument('--index', type=int); p.add_argument('--write', action='store_true'); p.set_defaults(f=cmd_audiotrack)

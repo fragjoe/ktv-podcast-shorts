@@ -7,7 +7,8 @@ lain di minggu berikutnya, revisi terbaru yang dipakai: perbarui file ini dengan
 ## Tampilan
 - Font Poppins ExtraBold Italic, ukuran 11, stroke hitam 0,1, shadow hitam (jarak 10, sudut -45°, tanpa blur).
 - Posisi tengah, y = -0,167; kanvas 1080×1920; `line_max_width` 0,82.
-- **Kuning `#FFBF17` = narasumber** (tamu yang menjelaskan).
+- **Oranye `#FF8000` = narasumber** (tamu yang menjelaskan). Sejak Des 2026; sebelumnya kuning `#FFBF17`
+  (warna lama tetap dikenali skrip sebagai narasumber).
 - **Peach `#FFA880` = pewawancara/host** (yang bertanya, menyahut, menanggapi).
 - Semua caption harus tampil **1 baris**. Batas lebar ada di `calibration.json`.
 

@@ -488,7 +488,7 @@
  },
  "overlay": {
   "track": {
-   "id": "8A57968D-119A-4E47-BA66-9A43D263823E",
+   "id": "CA9BA01C-33E4-4CA5-85F1-677380AFE862",
    "type": "video",
    "flag": 2,
    "attribute": 0,
@@ -496,14 +496,14 @@
    "is_default_name": true
   },
   "segment": {
-   "id": "3ECD6536-330E-4445-9B29-A2DC4F2A8A54",
+   "id": "F27EDA70-2282-46DC-A809-B1744EC3CC8F",
    "source_timerange": {
     "start": 0,
-    "duration": 41466666
+    "duration": 30933333
    },
    "target_timerange": {
     "start": 0,
-    "duration": 41466666
+    "duration": 30933333
    },
    "render_timerange": {
     "start": 0,
@@ -539,15 +539,16 @@
     "on": true,
     "value": 1.0
    },
-   "material_id": "18D2ECB9-9CBA-49F7-8357-BE09577C54FF",
+   "material_id": "DFDE73FD-D117-4F6C-9623-8D36C4AA8B3D",
    "extra_material_refs": [
-    "5FD795C1-6CC6-4DB6-9D23-690F5EC565D7",
-    "A056957D-8F7D-475D-81A4-59B822E2192A",
-    "A4E610DF-37B9-4536-B44D-F6FFE2FE773F",
-    "49D86103-FC02-49CC-AB58-33A5BAED83CA",
-    "A5E010C3-64C0-40ED-9D67-2340CC40CC11",
-    "2665F496-C569-4100-B5B8-F59FB410BCD9",
-    "AF6A85B2-11E0-4B79-AF6E-1DD4F2EDC461"
+    "88991C4D-9E1B-46B1-B085-F6178790AD20",
+    "C578E29D-7AE0-4529-8524-058814500742",
+    "FBF70014-C93B-4F1D-AF84-41AD048B753B",
+    "68077BB8-B72E-4551-8E9C-D948568C42E3",
+    "0DA27AA2-3074-4414-9E17-CEA59690D6AD",
+    "4FBE4E2E-EDDD-4730-9284-FDF7B0A55BE4",
+    "E3180C3A-EA06-491C-A6AB-E015789842CB",
+    "8CA560B0-1BFC-4DFF-8F6C-1D9C3085EFC8"
    ],
    "render_index": 2,
    "keyframe_refs": [],
@@ -558,7 +559,7 @@
    "group_id": "",
    "enable_color_curves": true,
    "enable_hsl_curves": true,
-   "track_render_index": 3,
+   "track_render_index": 2,
    "hdr_settings": {
     "mode": 1,
     "intensity": 1.0,
@@ -593,7 +594,7 @@
    "enable_color_adjust_pro": false
   },
   "material": {
-   "id": "18D2ECB9-9CBA-49F7-8357-BE09577C54FF",
+   "id": "DFDE73FD-D117-4F6C-9623-8D36C4AA8B3D",
    "unique_id": "",
    "type": "video",
    "duration": 179566666,
@@ -747,7 +748,7 @@
    [
     "speeds",
     {
-     "id": "5FD795C1-6CC6-4DB6-9D23-690F5EC565D7",
+     "id": "88991C4D-9E1B-46B1-B085-F6178790AD20",
      "type": "speed",
      "mode": 0,
      "speed": 1.0,
@@ -757,7 +758,7 @@
    [
     "placeholder_infos",
     {
-     "id": "A056957D-8F7D-475D-81A4-59B822E2192A",
+     "id": "C578E29D-7AE0-4529-8524-058814500742",
      "type": "placeholder_info",
      "meta_type": "none",
      "res_path": "",
@@ -767,9 +768,58 @@
     }
    ],
    [
+    "common_mask",
+    {
+     "id": "FBF70014-C93B-4F1D-AF84-41AD048B753B",
+     "type": "mask",
+     "category": "video",
+     "category_name": "",
+     "category_id": "",
+     "panel": "",
+     "is_old_version": false,
+     "resource_id": "7374021450748924432",
+     "constant_material_id": "485B6B37-CA47-4144-8FD1-6811D0C1A7F8",
+     "name": "Rectangle",
+     "resource_type": "rectangle",
+     "path": "~/Library/Containers/com.lemon.lvoverseas/Data/Movies/CapCut/User Data/Cache/effect/1068046537/02b8999168d121538a98ea59127483ef",
+     "position_info": "",
+     "config": {
+      "width": 1.0,
+      "height": 0.28,
+      "centerX": 0.0,
+      "centerY": 0.0,
+      "rotation": 0.0,
+      "feather": 0.0,
+      "expansion": 0.0,
+      "roundCorner": 0.0,
+      "invert": false,
+      "aspectRatio": 1.0
+     },
+     "text_config": {
+      "content": "",
+      "font_name": "",
+      "font_path": "",
+      "font_resource_id": "",
+      "font_size": 15.0,
+      "bold_width": 0.0,
+      "italic_degree": 0,
+      "has_underline": false,
+      "line_gap": 0.0,
+      "char_spacing": 0.0,
+      "align_type": 15,
+      "scale": 1.0
+     },
+     "platform": "all",
+     "loader_work_space": "",
+     "track_segment": "",
+     "contour_path": null,
+     "source_platform": 0
+    }
+   ],
+   [
     "canvases",
     {
-     "id": "A4E610DF-37B9-4536-B44D-F6FFE2FE773F",
+     "id": "68077BB8-B72E-4551-8E9C-D948568C42E3",
      "type": "canvas_color",
      "color": "",
      "blur": 0.0,
@@ -784,7 +834,7 @@
    [
     "material_animations",
     {
-     "id": "49D86103-FC02-49CC-AB58-33A5BAED83CA",
+     "id": "0DA27AA2-3074-4414-9E17-CEA59690D6AD",
      "type": "sticker_animation",
      "animations": [],
      "multi_language_current": "none"
@@ -793,7 +843,7 @@
    [
     "sound_channel_mappings",
     {
-     "id": "A5E010C3-64C0-40ED-9D67-2340CC40CC11",
+     "id": "4FBE4E2E-EDDD-4730-9284-FDF7B0A55BE4",
      "type": "none",
      "audio_channel_mapping": 0,
      "is_config_open": false
@@ -802,7 +852,7 @@
    [
     "material_colors",
     {
-     "id": "2665F496-C569-4100-B5B8-F59FB410BCD9",
+     "id": "E3180C3A-EA06-491C-A6AB-E015789842CB",
      "is_color_clip": false,
      "is_gradient": false,
      "solid_color": "",
@@ -816,7 +866,7 @@
    [
     "vocal_separations",
     {
-     "id": "AF6A85B2-11E0-4B79-AF6E-1DD4F2EDC461",
+     "id": "8CA560B0-1BFC-4DFF-8F6C-1D9C3085EFC8",
      "type": "vocal_separation",
      "choice": 0,
      "removed_sounds": [],
@@ -1051,5 +1101,348 @@
     }
    ]
   ]
+ },
+ "logo": {
+  "track": {
+   "id": "738EFE47-CD95-41D8-841D-52444723922D",
+   "type": "video",
+   "flag": 2,
+   "attribute": 0,
+   "name": "",
+   "is_default_name": true
+  },
+  "segment": {
+   "id": "C517700D-BBAF-4FF0-B331-B74352B1EA3C",
+   "source_timerange": {
+    "start": 0,
+    "duration": 30933333
+   },
+   "target_timerange": {
+    "start": 0,
+    "duration": 30933333
+   },
+   "render_timerange": {
+    "start": 0,
+    "duration": 0
+   },
+   "desc": "",
+   "state": 0,
+   "speed": 1.0,
+   "is_loop": false,
+   "is_tone_modify": false,
+   "reverse": false,
+   "intensifies_audio": false,
+   "cartoon": false,
+   "volume": 1.0,
+   "last_nonzero_volume": 1.0,
+   "clip": {
+    "scale": {
+     "x": 1.0,
+     "y": 1.0
+    },
+    "rotation": 0.0,
+    "transform": {
+     "x": 0.0,
+     "y": 0.0
+    },
+    "flip": {
+     "vertical": false,
+     "horizontal": false
+    },
+    "alpha": 1.0
+   },
+   "uniform_scale": {
+    "on": true,
+    "value": 1.0
+   },
+   "material_id": "6883A528-EDC3-460C-8BB9-DEA7C13D93A5",
+   "extra_material_refs": [
+    "529A50A1-2E29-4FBE-8CFB-F3188A2C2812",
+    "000EDA2F-EA3B-4F73-9D00-13C1CFA587E8",
+    "695D7B1A-BFDE-4678-A5D2-F555359253A9",
+    "CEBDC0A2-12E5-4355-9D51-264EF70D62FF",
+    "246DB986-369D-42A9-BFAD-CE1E762A0CBA",
+    "838DC8E4-9287-4EE2-BD04-47DB37E0D0CE",
+    "949DA434-6CA7-4D48-BCD5-AD2EFE004C9E"
+   ],
+   "render_index": 3,
+   "keyframe_refs": [],
+   "enable_lut": true,
+   "enable_adjust": true,
+   "enable_hsl": false,
+   "visible": true,
+   "group_id": "",
+   "enable_color_curves": true,
+   "enable_hsl_curves": true,
+   "track_render_index": 3,
+   "hdr_settings": {
+    "mode": 1,
+    "intensity": 1.0,
+    "nits": 1000
+   },
+   "enable_color_wheels": true,
+   "track_attribute": 0,
+   "is_placeholder": false,
+   "template_id": "",
+   "enable_smart_color_adjust": false,
+   "template_scene": "default",
+   "common_keyframes": [],
+   "caption_info": null,
+   "responsive_layout": {
+    "enable": false,
+    "target_follow": "",
+    "size_layout": 0,
+    "horizontal_pos_layout": 0,
+    "vertical_pos_layout": 0
+   },
+   "enable_color_match_adjust": false,
+   "enable_color_correct_adjust": false,
+   "enable_adjust_mask": false,
+   "raw_segment_id": "",
+   "lyric_keyframes": null,
+   "enable_video_mask": true,
+   "digital_human_template_group_id": "",
+   "color_correct_alg_result": "",
+   "source": "segmentsourcenormal",
+   "enable_mask_stroke": false,
+   "enable_mask_shadow": false,
+   "enable_color_adjust_pro": false
+  },
+  "material": {
+   "id": "6883A528-EDC3-460C-8BB9-DEA7C13D93A5",
+   "unique_id": "",
+   "type": "photo",
+   "duration": 10800000000,
+   "path": "/Volumes/Extremez/KPODS Asset/IMAGE/UNLOCKING-LOGO ATAS (PUTIH).png",
+   "media_path": "",
+   "local_id": "",
+   "has_audio": false,
+   "reverse_path": "",
+   "intensifies_path": "",
+   "reverse_intensifies_path": "",
+   "intensifies_audio_path": "",
+   "cartoon_path": "",
+   "width": 1080,
+   "height": 1920,
+   "category_id": "",
+   "category_name": "",
+   "material_id": "",
+   "material_name": "UNLOCKING-LOGO ATAS (PUTIH).png",
+   "material_url": "",
+   "crop": {
+    "upper_left_x": 0.0,
+    "upper_left_y": 0.0,
+    "upper_right_x": 1.0,
+    "upper_right_y": 0.0,
+    "lower_left_x": 0.0,
+    "lower_left_y": 1.0,
+    "lower_right_x": 1.0,
+    "lower_right_y": 1.0
+   },
+   "crop_ratio": "free",
+   "audio_fade": null,
+   "crop_scale": 1.0,
+   "extra_type_option": 0,
+   "stable": {
+    "stable_level": 0,
+    "matrix_path": "",
+    "time_range": {
+     "start": 0,
+     "duration": 0
+    }
+   },
+   "matting": {
+    "flag": 0,
+    "path": "",
+    "interactiveTime": [],
+    "has_use_quick_brush": false,
+    "strokes": [],
+    "has_use_quick_eraser": false,
+    "expansion": 0,
+    "feather": 0,
+    "reverse": false,
+    "custom_matting_id": "",
+    "enable_matting_stroke": false,
+    "is_clould": false,
+    "mask_video_path": "",
+    "cloud_product_fps": 0.0
+   },
+   "source": 0,
+   "source_platform": 0,
+   "formula_id": "",
+   "check_flag": 62978047,
+   "video_algorithm": {
+    "algorithms": [],
+    "time_range": null,
+    "path": "",
+    "gameplay_configs": [],
+    "ai_in_painting_config": [],
+    "complement_frame_config": null,
+    "motion_blur_config": null,
+    "deflicker": null,
+    "noise_reduction": null,
+    "quality_enhance": null,
+    "super_resolution": null,
+    "ai_background_configs": [],
+    "smart_complement_frame": null,
+    "aigc_generate": null,
+    "aigc_generate_list": [],
+    "mouth_shape_driver": null,
+    "ai_expression_driven": null,
+    "ai_motion_driven": null,
+    "image_interpretation": null,
+    "story_video_modify_video_config": {
+     "task_id": "",
+     "is_overwrite_last_video": false,
+     "tracker_task_id": "",
+     "generate_id": "",
+     "generate_card_id": ""
+    },
+    "skip_algorithm_index": []
+   },
+   "is_unified_beauty_mode": false,
+   "is_set_beauty_mode": false,
+   "object_locked": null,
+   "smart_motion": null,
+   "multi_camera_info": null,
+   "freeze": null,
+   "picture_from": "none",
+   "picture_set_category_id": "",
+   "picture_set_category_name": "",
+   "team_id": "",
+   "local_material_id": "",
+   "origin_material_id": "",
+   "request_id": "",
+   "has_sound_separated": false,
+   "is_text_edit_overdub": false,
+   "is_ai_generate_content": false,
+   "aigc_type": "none",
+   "is_copyright": false,
+   "aigc_history_id": "",
+   "aigc_item_id": "",
+   "local_material_from": "",
+   "smart_match_info": null,
+   "beauty_face_preset_infos": [],
+   "beauty_body_preset_id": "",
+   "beauty_face_auto_preset": {
+    "preset_id": "",
+    "name": "",
+    "rate_map": "",
+    "scene": ""
+   },
+   "beauty_face_auto_preset_infos": [],
+   "beauty_body_auto_preset": null,
+   "live_photo_timestamp": -1,
+   "live_photo_cover_path": "",
+   "content_feature_info": null,
+   "corner_pin": null,
+   "surface_trackings": [],
+   "video_mask_stroke": {
+    "resource_id": "",
+    "path": "",
+    "type": "",
+    "color": "",
+    "size": 0.0,
+    "alpha": 0.0,
+    "distance": 0.0,
+    "texture": 0.0,
+    "horizontal_shift": 0.0,
+    "vertical_shift": 0.0
+   },
+   "video_mask_shadow": {
+    "resource_id": "",
+    "path": "",
+    "color": "",
+    "alpha": 0.0,
+    "blur": 0.0,
+    "distance": 0.0,
+    "angle": 0.0
+   }
+  },
+  "refs": [
+   [
+    "speeds",
+    {
+     "id": "529A50A1-2E29-4FBE-8CFB-F3188A2C2812",
+     "type": "speed",
+     "mode": 0,
+     "speed": 1.0,
+     "curve_speed": null
+    }
+   ],
+   [
+    "placeholder_infos",
+    {
+     "id": "000EDA2F-EA3B-4F73-9D00-13C1CFA587E8",
+     "type": "placeholder_info",
+     "meta_type": "none",
+     "res_path": "",
+     "res_text": "",
+     "error_path": "",
+     "error_text": ""
+    }
+   ],
+   [
+    "canvases",
+    {
+     "id": "695D7B1A-BFDE-4678-A5D2-F555359253A9",
+     "type": "canvas_color",
+     "color": "",
+     "blur": 0.0,
+     "image": "",
+     "album_image": "",
+     "image_id": "",
+     "image_name": "",
+     "source_platform": 0,
+     "team_id": ""
+    }
+   ],
+   [
+    "material_animations",
+    {
+     "id": "CEBDC0A2-12E5-4355-9D51-264EF70D62FF",
+     "type": "sticker_animation",
+     "animations": [],
+     "multi_language_current": "none"
+    }
+   ],
+   [
+    "sound_channel_mappings",
+    {
+     "id": "246DB986-369D-42A9-BFAD-CE1E762A0CBA",
+     "type": "",
+     "audio_channel_mapping": 0,
+     "is_config_open": false
+    }
+   ],
+   [
+    "material_colors",
+    {
+     "id": "838DC8E4-9287-4EE2-BD04-47DB37E0D0CE",
+     "is_color_clip": false,
+     "is_gradient": false,
+     "solid_color": "",
+     "gradient_colors": [],
+     "gradient_percents": [],
+     "gradient_angle": 90.0,
+     "width": 0.0,
+     "height": 0.0
+    }
+   ],
+   [
+    "vocal_separations",
+    {
+     "id": "949DA434-6CA7-4D48-BCD5-AD2EFE004C9E",
+     "type": "vocal_separation",
+     "choice": 0,
+     "removed_sounds": [],
+     "time_range": null,
+     "production_path": "",
+     "final_algorithm": "",
+     "enter_from": ""
+    }
+   ]
+  ],
+  "kind": "logo"
  }
 }
